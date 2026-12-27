@@ -1,0 +1,53 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "b85512cc7315612735beb4ba83b684fe74cb581b5fdd18b75c6e17af3a16c813",
+    "lake-manifest.json": "d2569fd3749e7d513ef9d94a872b341b234e55f1ba425bde4aad5eecadf55d5a",
+    "lakefile.toml": "c0b925f449bbb6d5a2177baaa3b0d8b17b8bb213c352e85bb4b306eef6a1699d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "28ecc316d01d68f91aa24f29548ce216e5e8c6a41c0dce69b093580c36f66a36",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "AngularPartitionConjectureCounterexample.opt",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare": "True",
+      "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs": "True",
+      "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare": "0a878595fb996d69fdbb4681fec98386c22cc8faa95bea515f5a7726860c2d97",
+      "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs": "5e8714ad1083d1260e0fa381bff6a942c4284ee2b0f82e8315c3397e87b4f175",
+      "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare": "c344ef28e082371f10a8df62801d7f6ce150fa2a539a0d6e1404b896cd03f0e2"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "AngularPartitionConjectureCounterexample"
+}

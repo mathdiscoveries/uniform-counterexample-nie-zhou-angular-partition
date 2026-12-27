@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare",
+    "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs",
+    "AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare"
+  ],
+  "definition_names": [
+    "AngularPartitionConjectureCounterexample.pathLen",
+    "AngularPartitionConjectureCounterexample.routeLen",
+    "AngularPartitionConjectureCounterexample.IsPlan",
+    "AngularPartitionConjectureCounterexample.planCost",
+    "AngularPartitionConjectureCounterexample.opt",
+    "AngularPartitionConjectureCounterexample.customers",
+    "AngularPartitionConjectureCounterexample.polarAngle",
+    "AngularPartitionConjectureCounterexample.SweepLE",
+    "AngularPartitionConjectureCounterexample.sweepOrder",
+    "AngularPartitionConjectureCounterexample.sweepBlocks",
+    "AngularPartitionConjectureCounterexample.sweepCost",
+    "AngularPartitionConjectureCounterexample.unitSquare",
+    "AngularPartitionConjectureCounterexample.sampleLaw",
+    "AngularPartitionConjectureCounterexample.NieZhouConjecture"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

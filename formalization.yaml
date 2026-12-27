@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A uniform counterexample to Nie and Zhou's angular partition conjecture near the unit square"
+  description: "We formalize a counterexample to Conjecture 2 of Nie and Zhou on the unit-demand Euclidean capacitated vehicle routing problem. Algorithm 1 groups customers in angular order into blocks of M vehicle loads. For selected quadratic sample sizes in capacity k and independent uniform points in the unit square, we prove in Lean 4 that this loses a fixed factor 1+gamma against the optimum with probability tending to one, even when every block is solved optimally and M grows with M/k tending to zero. The loss gamma is the same for every depot within a fixed distance rho of the square. The paper numbers two results: the simultaneous bound for every feasible blockwise output and the refutation. The remaining comparison combines the exact-minimum bound and refutation at the same radius. The constants are not computed. All three compared statements are proved with no external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/uniform-counterexample-nie-zhou-angular-partition"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.DS", "math.PR", "math.CO"]
+  msc2020: ["90B06", "60D05", "68W25", "90C27"]
+
+sources:
+  - title: "A uniform counterexample to Nie and Zhou's angular partition conjecture near the unit square"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25700725"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25700725"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The feasible-output theorem and its corollary appear in Section 1. The first compared statement combines the exact-minimum event with the common-radius conclusion in Section 4. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/uniform-counterexample-nie-zhou-angular-partition."
+  - title: "Euclidean Capacitated Vehicle Routing in the Random Setting: A 1.55-Approximation Algorithm"
+    authors:
+      - "Zipei Nie"
+      - "Hang Zhou"
+    id: "https://arxiv.org/abs/2304.11281"
+    type: paper
+    location: "arXiv:2304.11281v1, pp. 2–3, Algorithm 1 and Conjecture 2, ESA 2024 version doi:10.4230/LIPIcs.ESA.2024.91"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Source of the algorithm and of the conjecture that is refuted here. No theorem of the paper is assumed."
+  - title: "Probabilistic Analysis of Euclidean Capacitated Vehicle Routing"
+    authors:
+      - "Claire Mathieu"
+      - "Hang Zhou"
+    id: "https://arxiv.org/abs/2109.06958"
+    type: paper
+    location: "arXiv:2109.06958v1, Section 3.1 and Lemma 5, also ISAAC 2021, doi:10.4230/LIPIcs.ISAAC.2021.43"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Section 3.1 is the source of the mixed-tour idea. Mix.lean, with Mix/Routes.lean and Mix/Sample.lean, adapts it to prove wedge_saving. Lemma 5 states the almost sure tour limit and is cited for comparison only. The library proves the expected tour limit it uses in BHH.lean, as exists_isBeta. No theorem of the paper is assumed."
+  - title: "The shortest path through many points"
+    authors:
+      - "Jillian Beardwood"
+      - "J. H. Halton"
+      - "J. M. Hammersley"
+    id: "https://doi.org/10.1017/S0305004100034095"
+    type: paper
+    location: "Mathematical Proceedings of the Cambridge Philosophical Society 55 (1959), 299–327"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Historical source of the asymptotic tour length law. In BHH.lean, exists_isBeta independently proves that there is a constant beta >= 1/5 such that, for every measurable subset A of [-2,2]^2, the expected length of the shortest closed tour from the origin through the points in A among 16k^2 independent uniform draws in that square, divided by k, tends to beta times the area of A. It does not prove the almost sure law or the law in higher dimensions. No theorem of the paper is assumed."
+  - title: "Approximation schemes for capacity vehicle routing problems: A survey"
+    authors: ["Yongyu Chen"]
+    id: "https://arxiv.org/abs/2306.01826"
+    type: paper
+    location: "arXiv:2306.01826v1, p. 3, and v4, p. 4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The early versions report the angular sweep upper bound. Version 1 appeared under the title A survey of approximation algorithms for capacitated vehicle routing problems."
+  - title: "Approximation Algorithms for Vehicle Routing Problems: A Survey"
+    authors: ["Jingyang Zhao", "Uman Khalid", "Saw Nang Paing", "Chaoning Zhang", "Zhi-Hui Zhan", "Hyundong Shin"]
+    id: "https://doi.org/10.1109/COMST.2026.3731146"
+    type: paper
+    location: "IEEE Communications Surveys & Tutorials 28 (2026), 7391–7440, abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Citation search comparison only. Only the abstract, the indexed sentence on Nie and Zhou and the list of references were read. The full text is closed."
+  - title: "Breaching the 2-Approximation Barrier for Euclidean Capacitated Vehicle Routing"
+    authors: ["Zachary Friggstad", "Fabrizio Grandoni", "Ramin Mousavi"]
+    id: "https://doi.org/10.1137/1.9781611978971.97"
+    type: paper
+    location: "SODA 2026, Theorem 1.2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The approximation algorithm can choose its groups freely. Its upper bound is used only for comparison."
+  - title: "A PTAS for Euclidean Capacitated Vehicle Routing"
+    authors: ["Zachary Friggstad", "Fabrizio Grandoni", "Ramin Mousavi", "Kinter Ren", "Mohammad R. Salavatipour"]
+    id: "https://arxiv.org/abs/2611.19018"
+    type: paper
+    location: "arXiv:2611.19018v1, p. 2, Theorem 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "An approximation scheme for every planar unit-demand instance by a different algorithm. The full text was read. Used only for comparison."
+  - title: "A quasi-polynomial time approximation scheme for Euclidean capacitated vehicle routing"
+    authors: ["Aparna Das", "Claire Mathieu"]
+    id: "https://arxiv.org/abs/0812.1595"
+    type: paper
+    location: "arXiv:0812.1595v1, p. 2, Theorem 1.1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The earlier quasi-polynomial scheme. The full text was read. Used only for comparison."
+  - title: "Asymptotic Scaling of Planar Covering Routes"
+    authors: ["Wenbo Fan"]
+    id: "https://arxiv.org/abs/2612.20384"
+    type: paper
+    location: "arXiv:2612.20384v1, p. 4, Theorem 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "A square-root law for one covering route, without vehicle capacity or depot in its theorems. The full text was read. Used only for comparison."
+  - title: "An Improved Upper Bound for the Euclidean TSP Constant Using Band Crossovers"
+    authors: ["Julia Gaudio", "Charlie K. Guan"]
+    id: "https://arxiv.org/abs/2602.11250"
+    type: paper
+    location: "arXiv:2602.11250v1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "An upper bound on the constant of the shortest tour law. The full text was read. Used only for comparison."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Solution.lean proves all three compared theorems in Lean 4 and Mathlib with the standard axioms
+    only and no external hypotheses. The library and Solution.lean contain no sorry and no
+    native_decide. Challenge.lean only states the theorems and holds three sorry placeholders for the
+    comparator by design.
+    The constants gamma, rho, Lambda and k_0 are shown to exist and are not computed.
+    The proof uses finite estimates and is written out in sources/lean-proof.md. The library also
+    proves three supporting lemmas that the compared theorems do not use: a transfer lemma for
+    finite partitions of the circle and two lemmas on signed radial kernels that satisfy a
+    variation identity and further conditions stated there. The research
+    deposit also contains a written proof by another route, through Poisson samples and limiting
+    sector densities; it is not part of this package and its stochastic steps are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems wrote the Lean statement and proof modules; builds and kernel checks ran on cloud virtual machines."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine and cloud build VM"
+      prompting_notes: "The human author chose the target and operated the workflow. AI systems performed the mathematical discovery and the Lean 4 formalization. The Lean 4 kernel, lake build and the axiom reports of Verify.lean performed the mechanical checking."
+    - method: agent
+      models: []
+      framework: "AI systems (statement-fidelity audit)"
+      tool_setup: "Automated statement-fidelity assessment of the three compared theorems and their definitions."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud API"
+      prompting_notes: "The auditor compared the formal statements and definitions with the informal target."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Anonymized review copies do not name the models. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: >-
+    None in the mathematical content of the target theorem. Modelling choices: the plane is the
+    type of complex numbers with its Euclidean distance; a plan is a list of routes, each a list of
+    at most k customers, and empty routes are allowed at zero cost; block costs use exact block
+    minima, and the second compared theorem covers every feasible approximate output; probabilities
+    are values of the product measure on labelled samples. The first compared theorem includes the
+    failure of the conjecture as a conjunct, and the third states it separately.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: >-
+    In an automated statement-fidelity assessment, AI systems compared the three Lean theorem
+    statements and their definitions against the informal mathematical statements, checking the scale
+    quantifiers, angular block construction, distribution and feasible-output condition.
+    AngularPartitionConjectureCounterexample/fidelity.json records the three exact matches. The other
+    written proof in the research deposit, by a limiting route, is not part of this package.
+    No human mathematician has yet refereed the proof.
+
+alignment:
+  namespace: "AngularPartitionConjectureCounterexample"
+  theorems:
+    - name: "uniform_gap_near_unitSquare"
+      informal: "There are absolute constants gamma > 0 and rho > 0, a finite set Lambda of positive reals and an absolute k_0 such that every depot O within distance rho of the unit square violates Conjecture 2 and has scales L_k in Lambda (k >= k_0), chosen before the sample and the block parameters, with the following property: for floor(L_k^2 k^2) independent uniform customers and every sequence M_k >= 1 with M_k/k -> 0, the exact block optimum satisfies S_{M_k} >= (1+gamma) OPT with probability tending to one."
+    - name: "uniform_gap_feasible_outputs"
+      informal: "The same loss bound with S_{M_k} replaced by the length of any feasible blockwise output: with probability tending to one, every choice of a feasible plan for each block has total length at least (1+gamma) OPT."
+    - name: "nieZhouConjecture_fails_near_unitSquare"
+      informal: "For some rho > 0, Conjecture 2 of Nie and Zhou is false for every depot at distance at most rho from the closed unit square, including depots at positive distance outside it."
+
+acknowledgements: >-
+  Built with Lean 4 and Mathlib. The companion paper also discusses Steven Miltenburg (2026),
+  On the Complexity of the Euclidean Capacitated Vehicle Routing Problem,
+  in MAPSP (2026), Proceedings of the 17th Workshop on Models and Algorithms for Planning and Scheduling Problems, pp. 92–94, for the distinction between worst-case hardness and random angular blocks.

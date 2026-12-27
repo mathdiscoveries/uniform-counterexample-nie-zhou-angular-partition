@@ -1,0 +1,226 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "13ae6860c898067ea53425a003d8fd146dbb8a3951b158fef86a6b257c5e2e20",
+  "discipline": "tcs",
+  "scope": {
+    "axiom_reports": 929,
+    "specification_definitions": 14,
+    "compared_theorems": 3,
+    "supporting": 926,
+    "note": "Verify.lean queries 3 compared theorems and 926 other theorem or lemma declarations. These 929 reports do not count definitions or generated helpers as separately queried. The comparator checked 17 definition entries for 14 named specification definitions. The 3 target claims have packet statements and witness grades. The 3 additional supporting claims have receipt theorem types only. Their kernel_type_sha256 values hash the UTF-8 theorem_types strings in kernel_audit."
+  },
+  "claims": [
+    {
+      "claim_id": "T1",
+      "id": "T1",
+      "informal_statement": "There are absolute constants gamma>0 and rho>0 and a finite set Lambda of positive numbers with the following property. For every depot O in R^2 with dist(O,[0,1]^2)<=rho there are numbers L_k in Lambda, for all k>=k_0 with k_0 absolute, such that with n_k=floor(L_k^2 k^2) and V consisting of n_k independent uniform points of [0,1]^2, every sequence of integers M_k>=1 with M_k/k -> 0 satisfies Pr[S_{M_k}(V,k)>=(1+gamma)OPT(V,k)] -> 1.",
+      "lean_theorem": "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "One positive loss, positive radius, finite set of positive scales and threshold precede the depot. The scale function precedes every sublinear block parameter sequence. The natural floor, product law and inclusive lower bound agree. The first conjunct also gives T3.",
+      "lean_statement_sha256": "c344ef28e082371f10a8df62801d7f6ce150fa2a539a0d6e1404b896cd03f0e2",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "claim_id": "T2",
+      "id": "T2",
+      "informal_statement": "The assertion below also applies with the length of any feasible blockwise output of Algorithm 1 in its place.",
+      "lean_theorem": "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The statement refers to T1 with the total output cost substituted for the exact sweep cost. List.Forall₂ matches a feasible plan to every block. The universal quantifier over outputs lies inside the event. The pointwise bound sweepCost_le_of_blockwise preserves the same loss.",
+      "lean_statement_sha256": "5e8714ad1083d1260e0fa381bff6a942c4284ee2b0f82e8315c3397e87b4f175",
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "claim_id": "T3",
+      "id": "T3",
+      "informal_statement": "In particular Conjecture 2 is false for every depot in the closed rho-neighbourhood of the square, including depots at positive distance outside it",
+      "lean_theorem": "AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare",
+      "is_main": true,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Failure of the necessary exact-block accuracy property rules out the stated polynomial-time guarantee. The closed neighbourhood includes exterior depots, as the distance witness in Sanity.lean shows. T1 also gives the failure on its own radius.",
+      "lean_statement_sha256": "0a878595fb996d69fdbb4681fec98386c22cc8faa95bea515f5a7726860c2d97",
+      "witness_coverage": "inapplicable"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "AngularPartitionConjectureCounterexample.sweepCost",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work for the blocks of Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, Algorithm 1. A uniform loss for angular partitioning near the unit square, Model, definition of S_M.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each sweep block, map its labels through V and take opt at depot O and capacity k on that multiset. Sum these values over the blocks."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.sweepBlocks",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, Algorithm 1. A uniform loss for angular partitioning near the unit square, Model, consecutive rank intervals.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Apply List.toChunks with size M times k to the sweep order. Both arguments are natural numbers without lower bounds. For positive size the chunks are consecutive and the last may be shorter."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.sweepOrder",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, Algorithm 1. A uniform loss for angular partitioning near the unit square, Model, sorting the labelled sample.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Insertion sort orders the list of all n labels by SweepLE O V. The result is a list of labels."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.SweepLE",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work with label tie-breaking for Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, Algorithm 1. A uniform loss for angular partitioning near the unit square, Model, angle ties.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Compare the angles of V i and V j about O by strict inequality. When the angles coincide, compare the labels by i ≤ j."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.polarAngle",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work with a fixed angle convention for Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, Algorithm 1. A uniform loss for angular partitioning near the unit square, Model, polar order.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Reduce the complex argument of x − O modulo 2π to the interval [0, 2π). At x = O the angle is zero."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.opt",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Model, definition of OPT.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum ranges over costs of plans satisfying IsPlan k S. For k = 0 and nonempty S the cost set is empty and the real infimum is zero."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.planCost",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Model, total length.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sum the route lengths based at O over all entries of R. The sum over an empty route list is zero."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.routeLen",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Model, route traversal.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The path through the listed positions starts and ends at O. An empty route has length dist O O, which is zero."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.pathLen",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work for paths with two specified endpoints in the routing model of Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Model, straight edges and traversal order.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The empty list gives the Euclidean distance from a to b. For a head x, add the distance from a to x and continue from x through the tail to b."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.IsPlan",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Model, capacity and service.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every route has at most k entries. Flattening the route list and forgetting order gives exactly S, with multiplicities. The predicate permits empty routes."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.customers",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work as a multiset representation of the labelled sample in Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Model, labelled customers.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Map V over the multiset of all labels in Fin n. Equal positions contribute one occurrence for each label that maps there."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.sampleLaw",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Theorem, independent uniform points.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The measure on samples indexed by Fin n is the product of n copies of planar volume restricted to the unit square. The empty product has mass one."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.unitSquare",
+      "discipline": "tcs",
+      "canonical_reference": "Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, unit-demand model of Theorem 1. A uniform loss for angular partitioning near the unit square, Model and Theorem, the square Q.",
+      "restrictions": [],
+      "stated_in": [
+        "definition",
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Both the real and imaginary coordinates of the complex point lie in the closed interval [0, 1]."
+    },
+    {
+      "decl": "AngularPartitionConjectureCounterexample.NieZhouConjecture",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work as a necessary accuracy condition for Zipei Nie and Hang Zhou, Euclidean Capacitated Vehicle Routing in Random Setting: A 1.55-Approximation Algorithm, arXiv:2304.11281v1, p. 3, Conjecture 2. A uniform loss for angular partitioning near the unit square, Source and Model, approximation and admissible capacities.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At fixed O, each ε > 0 admits one natural M ≥ 1 for every capacity function with 1 ≤ k(n) ≤ n for n ≥ 1. The probability that the exact sweep cost is at most (1 + ε) times the optimum tends to one as n grows. There is no running-time condition."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "AngularPartitionConjectureCounterexample.opt",
+      "kind": "junk_value_api",
+      "justification": "For k ≥ 1, CostAux.exists_isPlan supplies singleton routes and CostAux.bddBelow_plan bounds costs below by zero. Removing empty routes leaves finitely many permutations and cuts, so the infimum is a minimum. The empty plan costs zero for empty input. Nonempty input at zero capacity has no plan and real sInf returns zero there. This case never enters an admissible positive sample size in the conjecture or the gap limits."
+    },
+    {
+      "declaration": "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs",
+      "kind": "division_operator",
+      "justification": "The denominator of the real block parameter ratio is eventually positive. Its value at zero cannot affect convergence at infinity. At that index the floor gives an empty sample and the bound holds at zero cost."
+    },
+    {
+      "declaration": "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare",
+      "kind": "division_operator",
+      "justification": "The ratio uses real division after casting the naturals. At k = 0 it is zero in Lean. The limit at infinity depends only on the positive tail, where this is precisely the sublinear growth condition."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

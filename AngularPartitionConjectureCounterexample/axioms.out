@@ -1,0 +1,2208 @@
+AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare : ∃ γ,
+  0 < γ ∧
+    ∃ ρ,
+      0 < ρ ∧
+        ∃ Λ,
+          (∀ l ∈ Λ, 0 < l) ∧
+            ∃ k₀,
+              ∀ (O : ℂ),
+                Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ →
+                  ¬AngularPartitionConjectureCounterexample.NieZhouConjecture O ∧
+                    ∃ L,
+                      (∀ k ≥ k₀, L k ∈ Λ) ∧
+                        ∀ (M : ℕ → ℕ),
+                          (∀ (k : ℕ), 1 ≤ M k) →
+                            Filter.Tendsto (fun k => ↑(M k) / ↑k) Filter.atTop (nhds 0) →
+                              Filter.Tendsto
+                                (fun k =>
+                                  (AngularPartitionConjectureCounterexample.sampleLaw ⌊L k ^ 2 * ↑k ^ 2⌋₊)
+                                    {V |
+                                      (1 + γ) *
+                                          AngularPartitionConjectureCounterexample.opt O k
+                                            (AngularPartitionConjectureCounterexample.customers V) ≤
+                                        AngularPartitionConjectureCounterexample.sweepCost O k (M k) V})
+                                Filter.atTop (nhds 1)
+AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs : ∃ γ,
+  0 < γ ∧
+    ∃ ρ,
+      0 < ρ ∧
+        ∃ Λ,
+          (∀ l ∈ Λ, 0 < l) ∧
+            ∃ k₀,
+              ∀ (O : ℂ),
+                Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ →
+                  ∃ L,
+                    (∀ k ≥ k₀, L k ∈ Λ) ∧
+                      ∀ (M : ℕ → ℕ),
+                        (∀ (k : ℕ), 1 ≤ M k) →
+                          Filter.Tendsto (fun k => ↑(M k) / ↑k) Filter.atTop (nhds 0) →
+                            Filter.Tendsto
+                              (fun k =>
+                                (AngularPartitionConjectureCounterexample.sampleLaw ⌊L k ^ 2 * ↑k ^ 2⌋₊)
+                                  {V |
+                                    ∀ (Rs : List (List (List ℂ))),
+                                      List.Forall₂
+                                          (fun b R =>
+                                            AngularPartitionConjectureCounterexample.IsPlan k (↑(List.map V b)) R)
+                                          (AngularPartitionConjectureCounterexample.sweepBlocks O k (M k) V) Rs →
+                                        (1 + γ) *
+                                            AngularPartitionConjectureCounterexample.opt O k
+                                              (AngularPartitionConjectureCounterexample.customers V) ≤
+                                          (List.map (AngularPartitionConjectureCounterexample.planCost O) Rs).sum})
+                              Filter.atTop (nhds 1)
+AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare : ∃ ρ,
+  0 < ρ ∧
+    ∀ (O : ℂ),
+      Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ →
+        ¬AngularPartitionConjectureCounterexample.NieZhouConjecture O
+'AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_exists_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_opt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_pathLen_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_dist_le_pathLen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_opt_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_customers_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_blocks_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_blocks_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_polarAngle_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_polarAngle_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_sampleLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_not_isPlan_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_not_isPlan_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_not_isPlan_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_opt_singleton_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_two_notMem_unitSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_not_sweepLE_tie' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_pathLen_detour_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_routeLen_singleton_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_planCost_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_planCost_split_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_customers_ne_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_polarAngle_neg_one_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_sweepLE_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_sweepOrder_sorted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_sweepOrder_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_sweepBlocks_ne_nil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_opt_le_sweepCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_sweepCost_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_not_sampleLaw_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_nieZhouConjecture_iff_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_not_nieZhouConjecture_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.Adm.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.Ex_le_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.Ex_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.Ex_mesh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.Ex_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.Ex_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.Ex_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.abs_tour_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.ae_mem_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.amb_eq_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.amb_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.card_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.cell_cost_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.cell_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.cell_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.cond_unit_ball_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.corner_sq_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.dist_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.dist_corner_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.dist_corner_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.dist_corner_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.eOpt_le_eTour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.eTour_depot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.eTour_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_Growth_tour_opt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_cell_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_eTour_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_index' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_mem_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_tau_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_tau_mesh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_tour_Growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.exists_tour_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.hamb_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.image_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.index_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.integrableOn_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.integrable_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.integrable_tour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.integral_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.integral_ite_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.integral_near_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.integral_pairs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.le_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.limit_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.measurableSet_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.measurableSet_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.measurableSet_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.measurableSet_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.mem_restr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.near_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.near_customers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.near_measure_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.norm_le_of_mem_restr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.pair_measure_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.pairs_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.pairs_customers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.pathLen_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.pathLen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.pathLen_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.restr_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.sq_eq_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.sq_unit_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.sum_cell_cost_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tau_eq_Ex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tau_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tau_le_of_mesh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tau_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tendsto_eTour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tendsto_eTour_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tendsto_fourth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tendsto_sqrt_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_depot_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_mesh_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_smul_adm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.tour_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.unif_amb_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_amb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_amb_ne_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_amb_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_real_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_real_amb_sdiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_real_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_sq_ne_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.BHHAux.volume_sq_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.abs_cellSum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.abs_sub_div_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.amb_subset_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.card_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.card_customers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.card_restr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cellDens_close' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cellSum_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cellSum_close' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cellSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cellSum_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cell_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cell_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cell_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cone_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.conj_mem_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.contDiff_phi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.continuous_mu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cutTerm_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.cutTerm_cont' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.diagC_image_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.diagC_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eOpt_diagC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eOpt_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eOpt_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eOpt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eOpt_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eOpt_rot_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eOpt_tri_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.eventually_forall_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.exists_deform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.exists_indices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.exists_phi_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.exists_scales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.exists_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.fan_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.final_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.goodV_of_prof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.idx_locally_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.idx_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.idx_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.index_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.index_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.index_num_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.index_num_main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.index_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integrable_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integrable_opt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integrable_opt_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integral_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integral_lin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integral_opt_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integral_opt_rot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integral_psi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.integral_stp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.intervalIntegrable_cellDens' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.isProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.lam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.lam_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.lam_pow_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.lintegral_slices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.max_route_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurableSet_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurableSet_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurableSet_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurableSet_rot_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurableSet_tri' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurableSet_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_cutTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_diagC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_idx' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_im_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_mu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_opt_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_re_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.measurable_stp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mem_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mem_restr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mid_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mid_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mid_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mu_half_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mu_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mu_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mu_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.mul_lam_sub_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.ncell_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.norm_diagC_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.norm_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.norm_le_abs_add_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.norm_le_of_mem_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.norm_le_of_mem_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.norm_le_of_mem_tri' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.one_le_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.one_lt_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.one_sub_inv_pow_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.opt_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.opt_map_restr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.opt_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.pow_lam_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.psi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rad_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rad_add_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rad_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rad_lt_scl_mu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.restr_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.restr_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.restr_map_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.restr_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rot_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rot_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rotc_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.rotc_image_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.saving_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.scl_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.scl_mu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.scl_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.setIntegral_le_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.setIntegral_wedge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.setLIntegral_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.setLIntegral_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.small_cells' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.small_set_asym' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.small_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.stp_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.sum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.tendsto_cellSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.tendsto_cell_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.tendsto_mid_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.tendsto_mul_ncell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.tendsto_ncell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.tri_subset_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.variation_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_amb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_amb_ne_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_amb_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_diagC_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_isometry_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_leftover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_real_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_real_tri' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_real_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.volume_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.wedge_asym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.wedge_near_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.wedge_subset_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CoreAux.zero_notMem_tri' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.bddBelow_plan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.coord_floor_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.dist_of_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.exists_close_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.exists_isPlan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.exists_lift_flatten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.exists_plan_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.exists_same_cell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.floor_close' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.isPlan_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.isPlan_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.isPlan_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.isPlan_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.isPlan_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.le_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.le_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_customers_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_le_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_le_pathLen_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_le_tour_add_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.opt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pairwise_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_append_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_delete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_eq_edgeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_insert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_map_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_perturb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.pathLen_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.planCost_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.planCost_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.planCost_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.planCost_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.planCost_perturb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.routeLen_flatten_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.routeLen_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.sqrt_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.sum_length_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.tour_eq_opt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.tour_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.tour_insert_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.CostAux.tour_le_of_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.Field.four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.Field.lip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.amp0_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.amp1_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.bump_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.contDiff_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.cut_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.cut_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.deriv_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.deriv_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.det_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.exists_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.exists_homeo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.exists_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.fderiv_lip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.field_of_stream' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.gfun_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.gfun_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.hmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.hshear_homeo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.hshear_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.hshear_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.im_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.mem_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.norm_lt_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.norm_lt_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.re_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.rinv_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.rinv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.rot_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.rot_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.rot_stream' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.slope_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.stream_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.stream_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.stream_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.stream_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.stream_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.vField_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.vField_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.vField_side' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.vmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.vshear_homeo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.vshear_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.DeformAux.vshear_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.EdgeEstAux.avg_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.EdgeEstAux.edge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.EdgeEstAux.ip_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.EdgeEstAux.ip_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.EdgeEstAux.ip_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.EdgeEstAux.norm_add_le_quad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.EdgeEstAux.tri_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.Ex_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.IsAngular.compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.IsAngular.inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.IsPlan.card_div_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.Ex_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.Ex_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.Ex_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.abs_sign_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.ae_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.amb_subset_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.ambient_facts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.angular_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.angular_fanSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.card_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.card_customers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.card_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.card_restr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.cnH_subset_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.cn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.cone_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.continuous_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.depot_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.dist_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.eOpt_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.exists_bound' depends on axioms: [propext, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.exists_room' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.exists_scale_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.exists_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.fanSet_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.fanSet_disjoint_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.fanSet_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.fanSet_not_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.fan_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.flip_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.flip_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.flip_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.flip_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.flip_subset_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.flip_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.good_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.growth_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.gset_le_piece' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.image_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.isCompact_unitSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.line_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.local_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.mean_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurableSet_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurableSet_cn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurableSet_cnH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurableSet_gset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurableSet_piece' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurableSet_strip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurableSet_unitSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurable_loc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.measurePreserving_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.mem_customers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.mem_restr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.mul_mem_cn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.near_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.near_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.norm_le_of_mem_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.opt_at_depot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.opt_le_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.opt_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.piece_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.piece_le_gset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.piece_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.piece_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.restr_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.restr_le_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.restr_of_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.small_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.sqrt_le_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.sqrt_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.square_facts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.strip_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.strip_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.sweep_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.sweep_loses_strong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.transfer_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.transfer_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.tri_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.unitSquare_subset_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.vol_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.volume_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.volume_amb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.volume_graph_strip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.volume_strip_im' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.volume_strip_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.volume_strip_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MainAux.volume_unitSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.Merged.length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.amb_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.amb_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.box_subset_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.card_restr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.dist_le_re_im' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.eOpt_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.eOpt_union_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.exists_cut_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.exists_groups' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.exists_mixed_plan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.exists_sorted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integrableOn_of_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integrable_card_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integrable_opt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integrable_tour' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integral_box_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integral_card_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integral_wedge_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.integral_wedge_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.le_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.measurableSet_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.measurableSet_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.measurableSet_reProdIm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.measurableSet_wedge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.measurable_card_restr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.mem_of_mem_restr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.near_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.opt_mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.pathLen_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.pathLen_cons_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.path_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.plen_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.plen_cons_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.plen_le_pathLen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.restr_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.route_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.saving_arith' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.unif_amb_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.volume_amb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.volume_amb_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.volume_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.volume_reProdIm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.wedge_slope_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.MixAux.wedge_subset_amb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.Pfam_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.BddDiff.bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.BddDiff.head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.BddDiff.mean_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.BddDiff.memLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.BddDiff.tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.BddDiff.variance_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.Ex_eq_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.adm_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.adm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.ae_mem_unif' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.card_customers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.card_restr_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.card_restr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.cond_map_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.cond_map_piecewise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.customers_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.growth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.growth_le_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.integrable_restr_of_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.integrable_sel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.integral_indicator_cond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.integral_le_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.integral_sel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.integral_sub_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.integral_unif_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.isFiniteMeasure_unif' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.le_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.mean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.measurableSet_filter_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.measurable_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.measurable_restr'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.measurable_sel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.measurable_sel_filter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.measurable_soft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.memLp_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.mem_restr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.mp_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.mp_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.mp_mix_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.mp_precomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.restr_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.restr_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.sel_eq_customers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.sel_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.soft_bddDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.soft_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.soft_update_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.unif_map_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.variance_indicator_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.volume_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.volume_ne_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ProbAux.volume_piecewise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.adm_flatten_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.count_nonconstant' depends on axioms: [propext, Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.customers_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.exists_common_cuts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.exists_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.filter_le_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.idx_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.idx_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.length_le_of_mem_toChunks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.mem_iff_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.opt_part_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.part_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.part_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.part_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.part_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.polarAngle_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.same_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.same_side_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.sign_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.sum_map_add_ite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.sum_part_le_of_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.sweepBlocks_flatten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.sweepOrder_pairwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.sweepOrder_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.toChunks_flatten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SweepAux.toChunks_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.Bd.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.Bd.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.Bd.const_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.Bd.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.Bd.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.Bd.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.axis_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.bdd_lip_of_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.bdd_of_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.cId_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.coef_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.comb_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.conj_dir_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.contDiffOn_slope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.contDiff_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.contDiff_deriv2_kk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.contDiff_deriv_P' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.contDiff_deriv_kk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.contDiff_kk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.contDiff_re_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.convex_trap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.cut_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.cut_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.ddkk1_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.ddkk2_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.ddkk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.deriv_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.deriv_gfun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.deriv_prof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.differentiableAt_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.differentiableAt_vField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.dir_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.dir_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.dir_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.div_vField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.dkk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.dkk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.dx_vField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.dy_vField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.exists_Bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.fderiv_close' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.fderiv_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.fderiv_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.field_bd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.field_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.gfun_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.gfun_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.hasDerivAt_dkk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.hasDerivAt_gfun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.hasDerivAt_kk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.hasDerivAt_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.hasDerivAt_prof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.hasDerivAt_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.hasFDerivAt_vField_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.isClosed_trap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.isCompact_trap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.isOpen_trapO' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.kk_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.kk_ev_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.kk_ev_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.kk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.kk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.linear_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.mu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.mu_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.mu_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.norm_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.one_le_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.prof_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.prof_eq_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.prof_facts_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.trapO_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.trap_mem_nhds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.uniqueDiffOn_trap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.vField_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.vField_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.vField_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.SymmAux.wedge_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Bc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Bp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Bp_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.G_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.KK_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Pfam_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Th_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Th_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Th_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Th_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Th_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Y_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Y_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.Y_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ch_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ch_integral_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ch_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ch_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.contDiff_iteratedDeriv_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.cut_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.cut_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.cut_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.cut_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.cut_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.int_ww_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.mu_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.mu_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.mu_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.mu_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ph_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ph_le_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ph_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ph_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ps_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ps_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ps_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.qq_gap_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.qq_gap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.qq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.qq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.qq_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.r0_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.r0_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.rad_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.riemann_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.st_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.sum_Bp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.sum_a_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.sum_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.sum_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.vv_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.w1_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.w1_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.w1_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.w1_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.w1_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.w1_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.w1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ww_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ww_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ww_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ww_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ww_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ww_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TestFnAux.ww_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.InW.im_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.abs_g_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.abs_linVar_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.abs_planSum_linVar_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.assemble_err' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.assemble_main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.devVar_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.dev_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.dev_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.diag_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.dist_diagC_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.dist_le_abs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.dist_le_edgeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.dist_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.dist_zero_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edgeSum_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edgeSum_append' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edgeSum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edgeSum_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edgeSum_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edge_down' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edge_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.edge_up' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.excursion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.filter_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.firstVar_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.inW_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.isPlan_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.le_of_forall_eps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.near_routes_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.opt_map_le_planSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.path_down' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.path_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.path_up' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.planSum_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.planSum_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.planSum_dev_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.planSum_diagC_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.planSum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.planSum_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.route_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.saving_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.single_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.split_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.tail_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.VariationAux.tail_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.angular_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.angular_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.cG_Pfam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.cId_Pfam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.eOpt_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.eOpt_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_deformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_deformation_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_isBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_merged_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_testFunctions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.integrable_restr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.integral_cG_Pfam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.integral_cId_Pfam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.integral_card_restr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.integral_card_restr_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.integral_customers_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.integral_restr_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.isProbabilityMeasure_sampleLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.measurable_restr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.not_nieZhouConjecture_near_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_depot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_le_of_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_le_sweepCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_le_tour_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.opt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.planCost_eq_planSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.prof_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.restr_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sampleLaw_eq_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.sweepCost_le_of_blockwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sweep_loses_near_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sweep_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.tendsto_one_of_compl_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.tour_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.tour_le_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.tour_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.tour_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.unif_isProbabilityMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.vField_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.wedge_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.abs_ell_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.angular_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.arc_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.cone_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.continuous_ell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.cuts_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.ell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.exists_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.loss_moved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.measurableSet_nearLines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.nearLines_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.polarAngle_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.polarAngle_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.same_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.same_side_of_sin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.sectorCost_le_cones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.sectorCost_le_sweep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.sector_moved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.side_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.sin_nonpos_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.tendsto_one_of_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.volume_nearLines_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.volume_strip_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.TransferAux.volume_strip_re_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.sanity_oneArc_sectorCost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.transfer_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.right_notMem_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.zero_mem_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.HasRadialDensity.mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.density_of_testIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.exists_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.hasRadialDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.local_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.pairing_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.pairing_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.pairing_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.pairing_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.pairing_locallyIntegrableOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.product_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.real_singleton_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.IsRadialPair.testIdentity_of_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ae_const_of_integral_deriv_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ae_const_of_locally' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.ae_const_of_product_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.contDiff_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.density_of_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_Icc_of_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_gap_of_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_mem_open_of_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_radial_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_unit_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.hasDerivAt_integral_moving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.hasDerivAt_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.integrable_mul_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.integral_sub_integral_of_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.intervalTest_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.intervalTest_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.intervalTest_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.intervalTest_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.intervalTest_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.intervalTest_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.locallyIntegrableOn_of_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.measurable_radialPairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.primitive_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.profile_ge_of_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.profile_ge_of_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.radial_profile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AngularPartitionConjectureCounterexample.real_sub_real_of_intervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.real_withDensity_ofReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.tendsto_real_Icc_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.testIdentity_iff_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.exists_tendsto_average' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AngularPartitionConjectureCounterexample.intervalIntegrable_of_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,13 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "the uniform loss theorem near the unit square, its version for every feasible blockwise output of Algorithm 1, and the resulting failure of Conjecture 2 of arXiv:2304.11281v1",
+    "supporting": "none"
+  },
+  "roles": {
+    "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare": "core",
+    "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs": "core",
+    "AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare": "core"
+  }
+}

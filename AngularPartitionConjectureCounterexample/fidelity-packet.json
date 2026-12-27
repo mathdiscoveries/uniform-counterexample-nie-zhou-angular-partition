@@ -1,0 +1,160 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.IsPlan",
+      "type": "ℕ → Multiset ℂ → List (List ℂ) → Prop",
+      "value": "fun (k : ℕ) (S : Multiset ℂ) (R : List (List ℂ)) => (∀ r ∈ R, r.length ≤ k) ∧ ↑R.flatten = S",
+      "value_typed": "fun (k : ℕ) (S : Multiset ℂ) (R : List (List ℂ)) => (∀ r ∈ R, r.length ≤ k) ∧ (↑R.flatten : Multiset ℂ) = S"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.NieZhouConjecture",
+      "type": "ℂ → Prop",
+      "value": "fun (O : ℂ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (M : ℕ),\n        1 ≤ M ∧\n          ∀ (k : ℕ → ℕ),\n            (∀ (n : ℕ), 1 ≤ n → 1 ≤ k n ∧ k n ≤ n) →\n              Filter.Tendsto\n                (fun (n : ℕ) =>\n                  (AngularPartitionConjectureCounterexample.sampleLaw n)\n                    {V : Fin n → ℂ |\n                      AngularPartitionConjectureCounterexample.sweepCost O (k n) M V ≤\n                        (1 + ε) *\n                          AngularPartitionConjectureCounterexample.opt O (k n)\n                            (AngularPartitionConjectureCounterexample.customers V)})\n                Filter.atTop (nhds 1)",
+      "value_typed": "fun (O : ℂ) =>\n  ∀ (ε : ℝ),\n    0 < ε →\n      ∃ (M : ℕ),\n        1 ≤ M ∧\n          ∀ (k : ℕ → ℕ),\n            (∀ (n : ℕ), 1 ≤ n → 1 ≤ k n ∧ k n ≤ n) →\n              Filter.Tendsto\n                (fun (n : ℕ) =>\n                  (AngularPartitionConjectureCounterexample.sampleLaw n : Set (Fin n → ℂ) → ENNReal)\n                    {V : Fin n → ℂ |\n                      AngularPartitionConjectureCounterexample.sweepCost O (k n) M V ≤\n                        (1 + ε) *\n                          AngularPartitionConjectureCounterexample.opt O (k n)\n                            (AngularPartitionConjectureCounterexample.customers V)})\n                Filter.atTop (nhds 1)"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.SweepLE",
+      "type": "ℂ → {n : ℕ} → (Fin n → ℂ) → Fin n → Fin n → Prop",
+      "value": "fun (O : ℂ) {n : ℕ} (V : Fin n → ℂ) (i j : Fin n) =>\n  AngularPartitionConjectureCounterexample.polarAngle O (V i) <\n      AngularPartitionConjectureCounterexample.polarAngle O (V j) ∨\n    AngularPartitionConjectureCounterexample.polarAngle O (V i) =\n        AngularPartitionConjectureCounterexample.polarAngle O (V j) ∧\n      i ≤ j"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.customers",
+      "type": "{n : ℕ} → (Fin n → ℂ) → Multiset ℂ",
+      "value": "fun {n : ℕ} (V : Fin n → ℂ) => Multiset.map V Finset.univ.val"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.opt",
+      "type": "ℂ → ℕ → Multiset ℂ → ℝ",
+      "value": "fun (O : ℂ) (k : ℕ) (S : Multiset ℂ) =>\n  sInf\n    {c : ℝ |\n      ∃ (R : List (List ℂ)),\n        AngularPartitionConjectureCounterexample.IsPlan k S R ∧\n          AngularPartitionConjectureCounterexample.planCost O R = c}"
+    },
+    {
+      "equations": [
+        {
+          "name": "AngularPartitionConjectureCounterexample.pathLen.eq_1",
+          "statement": "∀ (x x_1 : ℂ), AngularPartitionConjectureCounterexample.pathLen x [] x_1 = dist x x_1"
+        },
+        {
+          "name": "AngularPartitionConjectureCounterexample.pathLen.eq_2",
+          "statement": "∀ (x x_1 x_3 : ℂ) (l : List ℂ), AngularPartitionConjectureCounterexample.pathLen x (x_3 :: l) x_1 = dist x x_3 + AngularPartitionConjectureCounterexample.pathLen x_3 l x_1"
+        }
+      ],
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.pathLen",
+      "type": "ℂ → List ℂ → ℂ → ℝ",
+      "value": "fun (x : ℂ) (x_1 : List ℂ) (x_2 : ℂ) =>\n  List.brecOn (motive := fun (x : List ℂ) => ℂ → ℂ → ℝ) x_1 AngularPartitionConjectureCounterexample.pathLen._f x x_2"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.planCost",
+      "type": "ℂ → List (List ℂ) → ℝ",
+      "value": "fun (O : ℂ) (R : List (List ℂ)) => (List.map (AngularPartitionConjectureCounterexample.routeLen O) R).sum"
+    },
+    {
+      "equations": [
+        {
+          "name": "AngularPartitionConjectureCounterexample.polarAngle.eq_1",
+          "statement": "∀ (O x : ℂ), AngularPartitionConjectureCounterexample.polarAngle O x = toIcoMod Real.two_pi_pos 0 (x - O).arg"
+        }
+      ],
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.polarAngle",
+      "type": "ℂ → ℂ → ℝ",
+      "value": "fun (O x : ℂ) => toIcoMod Real.two_pi_pos 0 (x - O).arg"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.routeLen",
+      "type": "ℂ → List ℂ → ℝ",
+      "value": "fun (O : ℂ) (l : List ℂ) => AngularPartitionConjectureCounterexample.pathLen O l O"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.sampleLaw",
+      "type": "(n : ℕ) → MeasureTheory.Measure (Fin n → ℂ)",
+      "value": "fun (n : ℕ) =>\n  MeasureTheory.Measure.pi fun (x : Fin n) =>\n    MeasureTheory.volume.restrict AngularPartitionConjectureCounterexample.unitSquare"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.sweepBlocks",
+      "type": "ℂ → ℕ → ℕ → {n : ℕ} → (Fin n → ℂ) → List (List (Fin n))",
+      "value": "fun (O : ℂ) (k M : ℕ) {n : ℕ} (V : Fin n → ℂ) =>\n  List.toChunks (M * k) (AngularPartitionConjectureCounterexample.sweepOrder O V)"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.sweepCost",
+      "type": "ℂ → ℕ → ℕ → {n : ℕ} → (Fin n → ℂ) → ℝ",
+      "value": "fun (O : ℂ) (k M : ℕ) {n : ℕ} (V : Fin n → ℂ) =>\n  (List.map (fun (b : List (Fin n)) => AngularPartitionConjectureCounterexample.opt O k ↑(List.map V b))\n      (AngularPartitionConjectureCounterexample.sweepBlocks O k M V)).sum",
+      "value_typed": "fun (O : ℂ) (k M : ℕ) {n : ℕ} (V : Fin n → ℂ) =>\n  (List.map (fun (b : List (Fin n)) => AngularPartitionConjectureCounterexample.opt O k (↑(List.map V b) : Multiset ℂ))\n      (AngularPartitionConjectureCounterexample.sweepBlocks O k M V)).sum"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.sweepOrder",
+      "type": "ℂ → {n : ℕ} → (Fin n → ℂ) → List (Fin n)",
+      "value": "fun (O : ℂ) {n : ℕ} (V : Fin n → ℂ) =>\n  List.insertionSort (AngularPartitionConjectureCounterexample.SweepLE O V) (List.finRange n)"
+    },
+    {
+      "kind": "def",
+      "name": "AngularPartitionConjectureCounterexample.unitSquare",
+      "type": "Set ℂ",
+      "value": "{z : ℂ | (0 ≤ z.re ∧ z.re ≤ 1) ∧ 0 ≤ z.im ∧ z.im ≤ 1}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "AngularPartitionConjectureCounterexample.opt",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "AngularPartitionConjectureCounterexample.nieZhouConjecture_fails_near_unitSquare",
+      "statement": "∃ (ρ : ℝ), 0 < ρ ∧ ∀ (O : ℂ), Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ → ¬AngularPartitionConjectureCounterexample.NieZhouConjecture O",
+      "statement_sha256": "0a878595fb996d69fdbb4681fec98386c22cc8faa95bea515f5a7726860c2d97"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AngularPartitionConjectureCounterexample.uniform_gap_feasible_outputs",
+      "statement": "∃ (γ : ℝ), 0 < γ ∧ ∃ (ρ : ℝ), 0 < ρ ∧ ∃ (Λ : Finset ℝ), (∀ l ∈ Λ, 0 < l) ∧ ∃ (k₀ : ℕ), ∀ (O : ℂ), Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ → ∃ (L : ℕ → ℝ), (∀ k ≥ k₀, L k ∈ Λ) ∧ ∀ (M : ℕ → ℕ), (∀ (k : ℕ), 1 ≤ M k) → Filter.Tendsto (fun (k : ℕ) => ↑(M k) / ↑k) Filter.atTop (nhds 0) → Filter.Tendsto (fun (k : ℕ) => (AngularPartitionConjectureCounterexample.sampleLaw ⌊L k ^ 2 * ↑k ^ 2⌋₊) {V : Fin ⌊L k ^ 2 * ↑k ^ 2⌋₊ → ℂ | ∀ (Rs : List (List (List ℂ))), List.Forall₂ (fun (b : List (Fin ⌊L k ^ 2 * ↑k ^ 2⌋₊)) (R : List (List ℂ)) => AngularPartitionConjectureCounterexample.IsPlan k (↑(List.map V b)) R) (AngularPartitionConjectureCounterexample.sweepBlocks O k (M k) V) Rs → (1 + γ) * AngularPartitionConjectureCounterexample.opt O k (AngularPartitionConjectureCounterexample.customers V) ≤ (List.map (AngularPartitionConjectureCounterexample.planCost O) Rs).sum}) Filter.atTop (nhds 1)",
+      "statement_sha256": "5e8714ad1083d1260e0fa381bff6a942c4284ee2b0f82e8315c3397e87b4f175",
+      "statement_typed": "∃ (γ : ℝ), 0 < γ ∧ ∃ (ρ : ℝ), 0 < ρ ∧ ∃ (Λ : Finset ℝ), (∀ l ∈ Λ, 0 < l) ∧ ∃ (k₀ : ℕ), ∀ (O : ℂ), Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ → ∃ (L : ℕ → ℝ), (∀ k ≥ k₀, L k ∈ Λ) ∧ ∀ (M : ℕ → ℕ), (∀ (k : ℕ), 1 ≤ M k) → Filter.Tendsto (fun (k : ℕ) => (↑(M k) : ℝ) / (↑k : ℝ)) Filter.atTop (nhds 0) → Filter.Tendsto (fun (k : ℕ) => (AngularPartitionConjectureCounterexample.sampleLaw ⌊L k ^ 2 * (↑k : ℝ) ^ 2⌋₊ : Set (Fin ⌊L k ^ 2 * (↑k : ℝ) ^ 2⌋₊ → ℂ) → ENNReal) {V : Fin ⌊L k ^ 2 * (↑k : ℝ) ^ 2⌋₊ → ℂ | ∀ (Rs : List (List (List ℂ))), List.Forall₂ (fun (b : List (Fin ⌊L k ^ 2 * (↑k : ℝ) ^ 2⌋₊)) (R : List (List ℂ)) => AngularPartitionConjectureCounterexample.IsPlan k (↑(List.map V b) : Multiset ℂ) R) (AngularPartitionConjectureCounterexample.sweepBlocks O k (M k) V) Rs → (1 + γ) * AngularPartitionConjectureCounterexample.opt O k (AngularPartitionConjectureCounterexample.customers V) ≤ (List.map (AngularPartitionConjectureCounterexample.planCost O) Rs).sum}) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "AngularPartitionConjectureCounterexample.uniform_gap_near_unitSquare",
+      "statement": "∃ (γ : ℝ), 0 < γ ∧ ∃ (ρ : ℝ), 0 < ρ ∧ ∃ (Λ : Finset ℝ), (∀ l ∈ Λ, 0 < l) ∧ ∃ (k₀ : ℕ), ∀ (O : ℂ), Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ → ¬AngularPartitionConjectureCounterexample.NieZhouConjecture O ∧ ∃ (L : ℕ → ℝ), (∀ k ≥ k₀, L k ∈ Λ) ∧ ∀ (M : ℕ → ℕ), (∀ (k : ℕ), 1 ≤ M k) → Filter.Tendsto (fun (k : ℕ) => ↑(M k) / ↑k) Filter.atTop (nhds 0) → Filter.Tendsto (fun (k : ℕ) => (AngularPartitionConjectureCounterexample.sampleLaw ⌊L k ^ 2 * ↑k ^ 2⌋₊) {V : Fin ⌊L k ^ 2 * ↑k ^ 2⌋₊ → ℂ | (1 + γ) * AngularPartitionConjectureCounterexample.opt O k (AngularPartitionConjectureCounterexample.customers V) ≤ AngularPartitionConjectureCounterexample.sweepCost O k (M k) V}) Filter.atTop (nhds 1)",
+      "statement_sha256": "c344ef28e082371f10a8df62801d7f6ce150fa2a539a0d6e1404b896cd03f0e2",
+      "statement_typed": "∃ (γ : ℝ), 0 < γ ∧ ∃ (ρ : ℝ), 0 < ρ ∧ ∃ (Λ : Finset ℝ), (∀ l ∈ Λ, 0 < l) ∧ ∃ (k₀ : ℕ), ∀ (O : ℂ), Metric.infDist O AngularPartitionConjectureCounterexample.unitSquare ≤ ρ → ¬AngularPartitionConjectureCounterexample.NieZhouConjecture O ∧ ∃ (L : ℕ → ℝ), (∀ k ≥ k₀, L k ∈ Λ) ∧ ∀ (M : ℕ → ℕ), (∀ (k : ℕ), 1 ≤ M k) → Filter.Tendsto (fun (k : ℕ) => (↑(M k) : ℝ) / (↑k : ℝ)) Filter.atTop (nhds 0) → Filter.Tendsto (fun (k : ℕ) => (AngularPartitionConjectureCounterexample.sampleLaw ⌊L k ^ 2 * (↑k : ℝ) ^ 2⌋₊ : Set (Fin ⌊L k ^ 2 * (↑k : ℝ) ^ 2⌋₊ → ℂ) → ENNReal) {V : Fin ⌊L k ^ 2 * (↑k : ℝ) ^ 2⌋₊ → ℂ | (1 + γ) * AngularPartitionConjectureCounterexample.opt O k (AngularPartitionConjectureCounterexample.customers V) ≤ AngularPartitionConjectureCounterexample.sweepCost O k (M k) V}) Filter.atTop (nhds 1)"
+    }
+  ]
+}

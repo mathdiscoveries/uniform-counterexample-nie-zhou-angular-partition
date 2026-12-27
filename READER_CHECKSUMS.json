@@ -1,0 +1,427 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "files": [
+    {
+      "path": "AngularPartitionConjectureCounterexample/RadialKernel.lean",
+      "source_sha256": "c1399a6b9db7b6702ca82180304cb0d067d9b473a93b62de96adba807cf0eeb3",
+      "source_lines": 66,
+      "reader_sha256": "c1399a6b9db7b6702ca82180304cb0d067d9b473a93b62de96adba807cf0eeb3",
+      "reader_lines": 66,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e064188863c797401b1095085f3ad1c3283b50653e401e7e03c0b1f8685e010c",
+      "dossier_code_sha256": "d98bbd8c077e0ad43386de1402a26313d4cca432029956c499559aab01647547",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AngularPartitionConjectureCounterexample/RadialKernel/Identity.lean",
+      "source_sha256": "f65a50561efd5ef03f4a8848182e158739a7c92cce4dbb4f459e9268276b8fa6",
+      "source_lines": 328,
+      "reader_sha256": "f65a50561efd5ef03f4a8848182e158739a7c92cce4dbb4f459e9268276b8fa6",
+      "reader_lines": 328,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d06f54ff18f53782aa587d896475f936d1a5b03c4beac2e82476ce0195bb2b02",
+      "dossier_code_sha256": "f339276b65ffa06f205fdbc4afb04f8ca018ff5529c457b8be52e0cfdb4bf2ce",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AngularPartitionConjectureCounterexample/RadialKernel/Pairing.lean",
+      "source_sha256": "4d6384b52192938489baf0c772d131bb454a6eb6f139a978f1213a6d509b203b",
+      "source_lines": 334,
+      "reader_sha256": "4d6384b52192938489baf0c772d131bb454a6eb6f139a978f1213a6d509b203b",
+      "reader_lines": 334,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a724d9fb4f0c624832ca7e2cb85101c47026d7d3a0f6618d3a1d363115e9696b",
+      "dossier_code_sha256": "04491bb4b21cef181de7909a555cf2dd9244acdfc75cf7b46dd494ba175a689b",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          226,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AngularPartitionConjectureCounterexample/RadialKernel/Primitive.lean",
+      "source_sha256": "1ebe38f58bd8947632dd5c1dc9a150edb0b3b4568f92ef3ec54e6594b2bf5fb6",
+      "source_lines": 185,
+      "reader_sha256": "1ebe38f58bd8947632dd5c1dc9a150edb0b3b4568f92ef3ec54e6594b2bf5fb6",
+      "reader_lines": 185,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d9717641a6a860bc0fd461cba3619fb5c9d8bd3c4f477f56e5759b27773b642e",
+      "dossier_code_sha256": "7acc83e6dca14d80dc64be6f2c57767b96d6b499f47492dc50d76cce6f328e23",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AngularPartitionConjectureCounterexample/TransferLemma.lean",
+      "source_sha256": "4edf06370cb66351b130764985b83e65e0c7cc3214ea6e40473ff95a04ac8ea6",
+      "source_lines": 546,
+      "reader_sha256": "4edf06370cb66351b130764985b83e65e0c7cc3214ea6e40473ff95a04ac8ea6",
+      "reader_lines": 546,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b82f194dad0d5799fa1d461ad7b2f1f8fb7f9dd7c57789878f7c97f1aab28924",
+      "dossier_code_sha256": "111bdc1a6908564aa9e550c1e442d62886c75c7d3ecd00716717af7c3b26909f",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "mod_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "mod_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          259,
+          false,
+          "mod_doc"
+        ],
+        [
+          259,
+          false,
+          "decl_doc"
+        ],
+        [
+          299,
+          false,
+          "decl_doc"
+        ],
+        [
+          305,
+          false,
+          "mod_doc"
+        ],
+        [
+          305,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "AngularPartitionConjectureCounterexample/fidelity-packet-record.json",
+      "source_sha256": "bea8c5abf4cf2ff32729c4795d8e518a537e328a22ad550f6f3e65337082efcf",
+      "source_lines": 58,
+      "reader_sha256": "11d76045736c58e83d21696746d924aa1274043573160bf25f219f60d6eee8a3",
+      "reader_lines": 53,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "AngularPartitionConjectureCounterexample/fidelity.json",
+      "source_sha256": "711e37db78a45eede295f145e92003ece7869e654c3f73de2a31046efd0f08b1",
+      "source_lines": 279,
+      "reader_sha256": "f67f04c6b30f738fe886de78fa7b72412faa0ad02b5d6de98e7a20d9a46ea6c3",
+      "reader_lines": 226,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "AngularPartitionConjectureCounterexample/receipt.json",
+      "source_sha256": "4b8665cb9e790a992f575fb419d16c50bce22e578901fabc4015661a158a5ef1",
+      "source_lines": 5192,
+      "reader_sha256": "650dffdc92244cfdb0a80450c055fa4e63ecac7837e3f6b847918d59673610bd",
+      "reader_lines": 4925,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "21cee1a20205e5d849db96cc9beeb79ac9de3bc3eb0db91eb21af60df0db517a",
+      "source_lines": 16,
+      "reader_sha256": "11dd53e99c48a8c9ebcc6db0833f5d1bd1fbddcb63145621dd81e27c435a0d0f",
+      "reader_lines": 17,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "a127b4dec902394848c16323dc8ed662d8c6c27fc0529d6739e255d8c0075d9c",
+      "source_lines": 76,
+      "reader_sha256": "f102109d9539c81958660dac7c05e650c39f9cde173be1c67d951bd701896a67",
+      "reader_lines": 78,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "abd8303a158f9c237cd934cb886cc53eb162af8c819428582b8a55ea13b5226c",
+      "source_lines": 191,
+      "reader_sha256": "0084aa1cbc8e35f747fc2b2ba93deb824e27bd6c239ac36bdccd63da7c192ce1",
+      "reader_lines": 191,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "dea5e56374f073874ecc0e95eca2cf983a0276f6526292859ead372c735aa119",
+      "source_lines": 38,
+      "reader_sha256": "7885a055cf08a350dcd3eadaaa779d30fd4275cc0a91ef61df08919e81c8ce26",
+      "reader_lines": 40,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
