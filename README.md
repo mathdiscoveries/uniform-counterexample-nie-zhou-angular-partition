@@ -1,4 +1,4 @@
-# A uniform counterexample to Nie and Zhou's angular partition conjecture near the unit square
+# A uniform gap for angular vehicle routing
 
 Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization. All 3 of 3 compared theorems are proved with
 the standard axioms `propext`, `Classical.choice` and `Quot.sound` and no external hypotheses.
@@ -75,4 +75,4 @@ placeholders. [Solution.lean](Solution.lean) imports the proofs.
 - W. Fan (2026), [Asymptotic Scaling of Planar Covering Routes](https://arxiv.org/abs/2612.20384v1). A square-root law for one covering route, without vehicle capacity or depot in its theorems. The full text was read.
 - J. Gaudio and C. K. Guan (2026), [An Improved Upper Bound for the Euclidean TSP Constant Using Band Crossovers](https://arxiv.org/abs/2602.11250v1). An upper bound on the constant of the shortest tour law. The full text was read.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

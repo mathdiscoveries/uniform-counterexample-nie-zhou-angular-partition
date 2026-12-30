@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "A uniform counterexample to Nie and Zhou's angular partition conjecture near the unit square"
+  name: "A uniform gap for angular vehicle routing"
   description: "We formalize a counterexample to Conjecture 2 of Nie and Zhou on the unit-demand Euclidean capacitated vehicle routing problem. Algorithm 1 groups customers in angular order into blocks of M vehicle loads. For selected quadratic sample sizes in capacity k and independent uniform points in the unit square, we prove in Lean 4 that this loses a fixed factor 1+gamma against the optimum with probability tending to one, even when every block is solved optimally and M grows with M/k tending to zero. The loss gamma is the same for every depot within a fixed distance rho of the square. The paper numbers two results: the simultaneous bound for every feasible blockwise output and the refutation. The remaining comparison combines the exact-minimum bound and refutation at the same radius. The constants are not computed. All three compared statements are proved with no external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/uniform-counterexample-nie-zhou-angular-partition"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["90B06", "60D05", "68W25", "90C27"]
 
 sources:
-  - title: "A uniform counterexample to Nie and Zhou's angular partition conjecture near the unit square"
+  - title: "A uniform gap for angular vehicle routing"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25700725"

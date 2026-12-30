@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "AngularPartitionConjectureCounterexample: Lean 4 formalization of a uniform counterexample to Nie and Zhou's angular partition conjecture near the unit square"
+title: "A uniform gap for angular vehicle routing: Lean 4 formalization of a uniform counterexample to Nie and Zhou's angular partition conjecture near the unit square"
 type: software
 authors:
   - family-names: Hughes
